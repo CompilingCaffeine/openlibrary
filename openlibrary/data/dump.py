@@ -18,6 +18,7 @@ from datetime import datetime
 
 import web
 
+from openlibrary.core.legacy_docs import fix_doc
 from openlibrary.data import db
 from openlibrary.plugins.openlibrary.processors import urlsafe
 
@@ -63,9 +64,8 @@ def print_dump(json_records, filter=None):
             continue
 
         type_key = d["type"]["key"]
-        if type_key == "/type/work" and d.get("authors"):
-            # Older works can contain author roles without an author reference.
-            d["authors"] = [role for role in d["authors"] if isinstance(role, dict) and isinstance(role.get("author"), dict) and "key" in role["author"]]
+        if type_key == "/type/work":
+            fix_doc(d)
         timestamp = d["last_modified"]["value"]
         json_data = json.dumps(d)
 

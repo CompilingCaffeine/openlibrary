@@ -45,6 +45,8 @@ class TestPrintDump:
                     {"author": {"key": "/authors/OL2A"}, "role": "editor"},
                     {"type": {"key": "/type/author_role"}},
                     {"author": {}},
+                    {"author": None},
+                    None,
                     {"author": {"key": "/authors/OL1A"}},
                 ],
                 [{"author": {"key": "/authors/OL2A"}, "role": "editor"}, {"author": {"key": "/authors/OL1A"}}],

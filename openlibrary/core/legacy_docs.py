@@ -80,8 +80,8 @@ def fix_doc(doc: dict) -> dict:
     type = doc.get("type", {}).get("key")
 
     if type == "/type/work":
-        if doc.get("authors"):
-            doc["authors"] = [a for a in doc["authors"] if "author" in a and "key" in a["author"]]
+        if isinstance(authors := doc.get("authors"), list):
+            doc["authors"] = [role for role in authors if isinstance(role, dict) and isinstance(role.get("author"), dict) and "key" in role["author"]]
     elif type == "/type/edition" and "title_prefix" in doc:
         title = doc["title_prefix"].strip() + " " + doc.get("title", "")
         doc["title"] = title.strip()
